@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: csv-producer
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: 1
+      retries: 3
+
+# Kafka Topic 설정
+kafka:
+  topic:
+    name: transactions
+
+# 서버 설정
+server:
+  port: 8080
+
+# 로깅 설정
+logging:
+  level:
+    com.example: INFO
+    org.springframework.kafka: INFO
+    org.apache.kafka: WARN
